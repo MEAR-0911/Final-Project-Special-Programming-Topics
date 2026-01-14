@@ -18,7 +18,6 @@ export type NoteDocument = HydratedDocument<Note>;
  */
 @Schema({ timestamps: true })
 export class Note {
-  
   /**
    * Título de la nota.
    * Es un campo obligatorio.
