@@ -31,4 +31,17 @@ export class MongooseNoteRepository implements NoteRepository {
     const newNote = new this.noteModel(note);
     return newNote.save();
   }
+
+  /**
+   * Obtiene todas las notas de la base de datos.
+   * * REGLA DE NEGOCIO CUMPLIDA: Excluye el campo 'content' de los resultados.
+   *
+   * @param filters - Criterios de filtrado u ordenamiento (opcional).
+   * @returns {Promise<Note[]>} Lista de notas sin el contenido.
+   */
+  async findAll(filters?: any): Promise<Note[]> {
+    // .select('-content') indica explícitamente que NO se devuelva el campo content
+    // .exec() ejecuta la consulta
+    return this.noteModel.find(filters).select('-content').exec();
+  }
 }

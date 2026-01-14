@@ -13,4 +13,13 @@ export abstract class NoteRepository {
    * @returns {Promise<Note>} Una promesa que resuelve con la nota recién creada.
    */
   abstract create(note: Partial<Note>): Promise<Note>;
+
+  /**
+   * Obtiene un listado de notas que coincidan con los filtros opcionales.
+   * Si no hay filtros, devuelve todas las notas.
+   *
+   * @param filters - Objeto con criterios de filtrado y ordenamiento (opcional).
+   * @returns {Promise<Note[]>} Una promesa que resuelve con un arreglo de notas.
+   */
+  abstract findAll(filters?: any): Promise<Note[]>;
 }

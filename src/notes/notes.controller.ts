@@ -40,4 +40,18 @@ export class NotesController {
   create(@Body() createNoteDto: CreateNoteDto) {
     return this.notesService.create(createNoteDto);
   }
+
+  /**
+   * Endpoint para obtener el listado general de notas.
+   * * Ruta: GET /notes
+   * * Soporta filtrado y ordenamiento mediante parámetros de consulta (query params).
+   * * REGLA DE NEGOCIO: La respuesta excluye el campo 'content'.
+   *
+   * @param {any} query - Filtros opcionales (ej: ?title=Tarea&sort=createdAt).
+   * @returns {Promise<Note[]>} Lista de notas (sin contenido).
+   */
+  @Get()
+  findAll(@Query() query: any) {
+    return this.notesService.findAll(query);
+  }
 }
