@@ -1,0 +1,34 @@
+import { Injectable } from '@nestjs/common';
+import { InjectModel } from '@nestjs/mongoose';
+import { Model } from 'mongoose';
+import { Note, NoteDocument } from '../schemas/note.schema';
+import { NoteRepository } from '../interfaces/note-repository.interface';
+
+/**
+ * Implementación del repositorio de notas usando Mongoose (MongoDB).
+ * * Esta clase cumple con el contrato definido en NoteRepository.
+ * * Se encarga de traducir las operaciones genéricas a comandos específicos de MongoDB.
+ */
+@Injectable()
+export class MongooseNoteRepository implements NoteRepository {
+  /**
+   * Constructor del repositorio.
+   * Inyecta el modelo de Mongoose para poder interactuar con la colección 'notes'.
+   *
+   * @param {Model<NoteDocument>} noteModel - El modelo de Mongoose para la entidad Note.
+   */
+  constructor(
+    @InjectModel(Note.name) private readonly noteModel: Model<NoteDocument>,
+  ) {}
+  /**
+   * Crea una nueva nota en la base de datos.
+   * * Mongoose maneja automáticamente 'createdAt' y el '_id'.
+   *
+   * @param {Partial<Note>} note - Datos de la nota.
+   * @returns {Promise<Note>} La nota guardada.
+   */
+  async create(note: Partial<Note>): Promise<Note> {
+    const newNote = new this.noteModel(note);
+    return newNote.save();
+  }
+}

@@ -1,0 +1,16 @@
+import { Note } from '../schemas/note.schema';
+
+/**
+ * Clase Abstracta que define el contrato para el repositorio de notas.
+ * Al usar 'abstract class' en lugar de 'interface', evitamos errores de
+ * inyección de dependencias en NestJS/TypeScript.
+ */
+export abstract class NoteRepository {
+  /**
+   * Crea una nueva nota en la base de datos.
+   *
+   * @param {Partial<Note>} note - Los datos de la nota a crear (título, contenido, etc.).
+   * @returns {Promise<Note>} Una promesa que resuelve con la nota recién creada.
+   */
+  abstract create(note: Partial<Note>): Promise<Note>;
+}

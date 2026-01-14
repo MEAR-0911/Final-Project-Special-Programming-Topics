@@ -1,4 +1,43 @@
-import { Controller } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+  Query,
+  HttpCode,
+  HttpStatus,
+} from '@nestjs/common';
+import { NotesService } from './notes.service';
+import { CreateNoteDto } from './dto/create-note.dto';
 
+/**
+ * Controlador de Notas.
+ * * Maneja las rutas entrantes que empiezan por '/notes'.
+ * * Se encarga de recibir las peticiones HTTP, validar los datos de entrada (DTOs)
+ * * y delegar la lógica al NotesService.
+ */
 @Controller('notes')
-export class NotesController {}
+export class NotesController {
+  /**
+   * Inyecta el servicio de notas para delegar la lógica de negocio.
+   * @param {NotesService} notesService - Instancia del servicio de notas.
+   */
+  constructor(private readonly notesService: NotesService) {}
+
+  /**
+   * Endpoint para crear una nueva nota.
+   * * Ruta: POST /notes
+   * * Código de respuesta: 201 (Created)
+   *
+   * @param {CreateNoteDto} createNoteDto - Datos validados del cuerpo de la petición.
+   * @returns {Promise<Note>} La nota recién creada.
+   */
+  @Post()
+  @HttpCode(HttpStatus.CREATED)
+  create(@Body() createNoteDto: CreateNoteDto) {
+    return this.notesService.create(createNoteDto);
+  }
+}
