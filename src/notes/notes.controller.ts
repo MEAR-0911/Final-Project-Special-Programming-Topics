@@ -12,6 +12,7 @@ import {
 } from '@nestjs/common';
 import { NotesService } from './notes.service';
 import { CreateNoteDto } from './dto/create-note.dto';
+import { UpdateNoteDto } from './dto/update-note.dto';
 
 /**
  * Controlador de Notas.
@@ -53,5 +54,20 @@ export class NotesController {
   @Get()
   findAll(@Query() query: any) {
     return this.notesService.findAll(query);
+  }
+
+  /**
+   * Endpoint para actualizar una nota existente.
+   * * Ruta: PATCH /notes/:id
+   * * Solo actualiza los campos enviados en el cuerpo (title, content).
+   * * La fecha de modificación se actualiza automáticamente en la base de datos[cite: 19].
+   *
+   * @param {string} id - El identificador de la nota a modificar.
+   * @param {UpdateNoteDto} updateNoteDto - Datos a modificar.
+   * @returns {Promise<Note>} La nota actualizada.
+   */
+  @Patch(':id')
+  update(@Param('id') id: string, @Body() updateNoteDto: UpdateNoteDto) {
+    return this.notesService.update(id, updateNoteDto);
   }
 }

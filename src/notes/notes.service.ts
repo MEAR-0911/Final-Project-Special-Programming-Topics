@@ -2,6 +2,7 @@ import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { NoteRepository } from './interfaces/note-repository.interface';
 import { Note } from './schemas/note.schema';
 import { CreateNoteDto } from './dto/create-note.dto';
+import { UpdateNoteDto } from './dto/update-note.dto';
 
 /**
  * Servicio encargado de la lógica de negocio para las notas.
@@ -40,5 +41,24 @@ export class NotesService {
   async findAll(query?: any): Promise<Note[]> {
     // Aquí podríamos añadir lógica extra para procesar los filtros si fuera necesario
     return this.noteRepository.findAll(query);
+  }
+
+  /**
+   * Actualiza una nota existente.
+   * * Primero verifica que la nota exista antes de intentar actualizarla.
+   *
+   * @param {string} id - Identificador de la nota.
+   * @param {UpdateNoteDto} updateNoteDto - Datos a actualizar.
+   * @returns {Promise<Note>} La nota ya actualizada.
+   * @throws {NotFoundException} Si la nota a actualizar no existe.
+   */
+  async update(id: string, updateNoteDto: UpdateNoteDto): Promise<Note> {
+    const updatedNote = await this.noteRepository.update(id, updateNoteDto);
+    if (!updatedNote) {
+      throw new NotFoundException(
+        `No se pudo actualizar: La nota con ID "${id}" no existe`,
+      );
+    }
+    return updatedNote;
   }
 }

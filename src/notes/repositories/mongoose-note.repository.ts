@@ -44,4 +44,17 @@ export class MongooseNoteRepository implements NoteRepository {
     // .exec() ejecuta la consulta
     return this.noteModel.find(filters).select('-content').exec();
   }
+
+  /**
+   * Actualiza una nota existente.
+   * * { new: true } asegura que devuelva el objeto ya actualizado, no el viejo.
+   * * Mongoose actualiza automáticamente 'updatedAt' gracias al timestamp.
+   *
+   * @param {string} id - ID de la nota a editar.
+   * @param {Partial<Note>} note - Datos a modificar.
+   * @returns {Promise<Note | null>} La nota actualizada.
+   */
+  async update(id: string, note: Partial<Note>): Promise<Note | null> {
+    return this.noteModel.findByIdAndUpdate(id, note, { new: true }).exec();
+  }
 }

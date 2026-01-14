@@ -13,7 +13,6 @@ export abstract class NoteRepository {
    * @returns {Promise<Note>} Una promesa que resuelve con la nota recién creada.
    */
   abstract create(note: Partial<Note>): Promise<Note>;
-
   /**
    * Obtiene un listado de notas que coincidan con los filtros opcionales.
    * Si no hay filtros, devuelve todas las notas.
@@ -22,4 +21,13 @@ export abstract class NoteRepository {
    * @returns {Promise<Note[]>} Una promesa que resuelve con un arreglo de notas.
    */
   abstract findAll(filters?: any): Promise<Note[]>;
+
+  /**
+   * Actualiza los datos de una nota existente.
+   *
+   * @param {string} id - El identificador de la nota a actualizar.
+   * @param {Partial<Note>} note - Los campos que se desean modificar.
+   * @returns {Promise<Note | null>} Una promesa que resuelve con la nota actualizada o null si no se encontró.
+   */
+  update(id: string, note: Partial<Note>): Promise<Note | null>;
 }
