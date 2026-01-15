@@ -37,4 +37,11 @@ export abstract class NoteRepository {
    * @returns {Promise<boolean>} True si se borró al menos una nota.
    */
   abstract delete(ids: string[]): Promise<boolean>;
+  /**
+   * Busca una nota específica por su identificador único.
+   *
+   * @param {string} id - El identificador único de la nota.
+   * @returns {Promise<Note | null>} Una promesa que resuelve con la nota encontrada o null si no existe.
+   */
+  abstract findById(id: string): Promise<Note | null>;
 }

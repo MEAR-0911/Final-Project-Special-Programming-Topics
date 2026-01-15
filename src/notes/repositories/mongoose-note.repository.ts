@@ -71,4 +71,14 @@ export class MongooseNoteRepository implements NoteRepository {
       .exec();
     return result.deletedCount > 0;
   }
+  /**
+   * Busca una nota específica por su ID.
+   * * Devuelve todos los datos, incluyendo el contenido.
+   *
+   * @param {string} id - Identificador de la nota.
+   * @returns {Promise<Note | null>} La nota completa o null si no existe.
+   */
+  async findById(id: string): Promise<Note | null> {
+    return this.noteModel.findById(id).exec();
+  }
 }
