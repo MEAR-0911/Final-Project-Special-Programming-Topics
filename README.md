@@ -1,101 +1,99 @@
-# Topicos-Proyecto
-Repositorio donde se realizara el proyecto de Topico Especiales de Programacion.
+# 📝 UCAB Tasks API - Gestor de Notas
 
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+![NestJS](https://img.shields.io/badge/nestjs-%23E0234E.svg?style=for-the-badge&logo=nestjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-%234ea94b.svg?style=for-the-badge&logo=mongodb&logoColor=white)
+![Swagger](https://img.shields.io/badge/-Swagger-%23Clojure?style=for-the-badge&logo=swagger&logoColor=white)
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+## 📖 Descripción del Proyecto
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+Este proyecto es una **API REST** desarrollada como parte de la asignatura **Tópicos Especiales de la Programación** para ser presentado al profesor **Luis Fuentes** ([@LuisFuentes54](https://github.com/LuisRFuentes54)) en la **UCAB**. Su objetivo principal es la gestión eficiente de notas y tareas, implementando una arquitectura modular y escalable.
 
-## Description
+El sistema permite realizar operaciones CRUD (Crear, Leer, Actualizar, Eliminar) sobre notas, conectándose a una base de datos no relacional (MongoDB) y aplicando patrones de diseño profesionales como **Repository Pattern** y **DTOs**.
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+### ✨ Funcionalidades Principales
 
-## Project setup
+* ✅ **Creación de Notas:** Validación de datos (título y contenido) mediante DTOs.
+* ✅ **Listado Optimizado:** Obtención de todas las notas excluyendo el contenido pesado (optimización de carga).
+* ✅ **Detalle de Nota:** Búsqueda específica por ID que incluye todo el contenido.
+* ✅ **Actualización Parcial:** Posibilidad de editar solo el título, solo el contenido, o ambos.
+* ✅ **Eliminación Flexible:** Capacidad para eliminar una o múltiples notas en una sola petición.
+* ✅ **Auditoría Automática:** Registro automático de fechas de creación (`createdAt`) y modificación (`updatedAt`).
+* ✅ **Documentación Viva:** Interfaz interactiva con Swagger para probar los endpoints.
 
+---
+
+## 🛠️ Requisitos Previos
+
+Para ejecutar este proyecto en tu entorno local, asegúrate de tener instalado lo siguiente:
+
+* **Node.js**: Versión 16.0.0 o superior (Recomendado v18 LTS).
+    * *Verificar con:*
+     ```bash
+     node -v
+     ```
+* **NPM**: (Viene instalado con Node) Gestor de paquetes.
+* **Base de Datos**: 
+    * Opción A: Una instancia local de **MongoDB Community Server**.
+    * Opción B: Una cadena de conexión a **MongoDB Atlas** (Nube).
+* **Git**: Para clonar el repositorio.
+
+---
+
+## 🚀 Instalación y Ejecución (Paso a Paso)
+
+Sigue estos pasos para levantar el prototipo en tu máquina:
+
+  ### 1. Clonar el repositorio
+  Descarga el código fuente a tu computadora:
+  ```bash
+  git clone https://github.com/lammpillo/Topicos-Proyecto.git
+  ```
+  ### 2. Instalar dependencias
+  Instala todas las librerías necesarias (NestJS, Mongoose, Swagger, etc.) con el comando:
+  ```bash
+  npm install
+  ```
+  ### 3. Configurar Variables de Entorno
+  El proyecto necesita conectarse a una base de datos. Para ello:
+  
+  **A.** Crea un archivo llamado .env en la raíz del proyecto (al mismo nivel que package.json).
+  
+  **B.** Copia el siguiente contenido y ajusta la URL de conexión según tu caso:
+  ```bash
+  # Configuración del puerto del servidor (Opcional, por defecto 3000)
+  PORT=3000
+  
+  # Cadena de conexión a MongoDB
+  # Opción A: Si usas MongoDB local en tu computadora:
+  MONGODB_URI=mongodb://localhost:27017/ucab-notes
+  # Opción B: Si usas MongoDB Atlas (Nube):
+  # MONGODB_URI=mongodb+srv://<usuario>:<password>@cluster.mongodb.net/test
+  ```
+  ### 4. Ejecutar el Servidor
+  Inicia la aplicación en modo desarrollo para ver los logs en tiempo real:
+  ```bash
+  npm run start:dev
+  ```
+  **Éxito:** Si todo funciona, verás en la consola: ```[Nest] ... Application is running on: http://localhost:3000/api```
+
+---
+
+## 📚 Documentación Interactiva (Swagger)
+Este proyecto incluye una interfaz gráfica para probar la API sin necesidad de código extra.
+**1.** Asegúrate de que el servidor esté encendido.
+**2.** Abre tu navegador y ve a:
 ```bash
-$ npm install
+http://localhost:3000/api
 ```
+Desde allí podrás probar todos los endpoints (GET, POST, PATCH, DELETE) directamente contra la base de datos y ver los esquemas de datos requeridos.
 
-## Compile and run the project
+---
 
-```bash
-# development
-$ npm run start
+## 👥 Equipo de Desarrollo
 
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
-```
-
-## Run tests
-
-```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
-```
-
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
-
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
-```
-
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
-
-## Resources
-
-Check out a few resources that may come in handy when working with NestJS:
-
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
-
-## Support
-
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+| Nombre | Rol / Responsabilidad | GitHub |
+| :--- | :--- | :--- |
+| **Manuel Antias** | Actualización Parcial y Detalle de Nota | [@leunam-123](https://github.com/leunam-123) |
+| **Luis Morales** | Eliminación Flexible | [@lammpillo](https://github.com/lammpillo) |
+| **Sofia Moreno** | Creación de Notas y Listado Optimizado | [@Sofi-Moreno](https://github.com/Sofi-Moreno) |
