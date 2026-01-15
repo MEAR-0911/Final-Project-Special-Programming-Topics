@@ -32,11 +32,11 @@ export abstract class NoteRepository {
   abstract update(id: string, note: Partial<Note>): Promise<Note | null>;
 
   /**
-   * Elimina de forma permanente las notas correspondientes a los IDs proporcionados.
-   * @param {string[]} ids - Arreglo de IDs a eliminar.
-   * @returns {Promise<boolean>} True si se borró al menos una nota.
+   * Elimina notas basadas en una lista de IDs.
+   * @param ids Arreglo de IDs a eliminar.
    */
   abstract delete(ids: string[]): Promise<boolean>;
+
   /**
    * Busca una nota específica por su identificador único.
    *

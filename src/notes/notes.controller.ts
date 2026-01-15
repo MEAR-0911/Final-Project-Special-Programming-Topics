@@ -13,6 +13,7 @@ import {
 import { NotesService } from './notes.service';
 import { CreateNoteDto } from './dto/create-note.dto';
 import { UpdateNoteDto } from './dto/update-note.dto';
+import { ApiBody } from '@nestjs/swagger';
 
 /**
  * Controlador de Notas.
@@ -71,22 +72,26 @@ export class NotesController {
     return this.notesService.update(id, updateNoteDto);
   }
 
-  /**
-   * Endpoint para eliminar una o varias notas.
-   * * Ruta: DELETE /notes
-   * * Acepta un arreglo de identificadores en el cuerpo de la petición.
-   * * Ejemplo body: { "ids": ["id_1", "id_2"] }
-   * * REGLA DE NEGOCIO: Acepta uno o varios identificadores.
-   *
-   * @param {string[]} body.ids - Lista de IDs a eliminar.
-   * @returns {Promise<boolean>} True si la operación fue exitosa.
-   */
   @Delete()
+  @HttpCode(HttpStatus.OK)
+  @ApiBody({
+    schema: {
+      type: 'object',
+      properties: {
+        ids: {
+          type: 'array',
+          items: { type: 'string' },
+          description: 'Arreglo de IDs de notas. Enviar [] para borrar todo.',
+          example: ['64f1a2...', '64f1b5...'],
+        },
+      },
+      required: ['ids'],
+    },
+  })
   remove(@Body('ids') ids: string[]) {
-    // Nota: Usamos @Body en un DELETE para permitir borrar múltiples IDs a la vez
-    // de forma segura y estructurada, cumpliendo el requisito del PDF.
     return this.notesService.remove(ids);
   }
+
   /**
    * Endpoint para buscar una nota específica por su ID.
    * * Ruta: GET /notes/:id
