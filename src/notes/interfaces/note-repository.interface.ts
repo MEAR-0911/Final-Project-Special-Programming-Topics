@@ -30,4 +30,12 @@ export abstract class NoteRepository {
    * @returns {Promise<Note | null>} Una promesa que resuelve con la nota actualizada o null si no se encontró.
    */
   abstract update(id: string, note: Partial<Note>): Promise<Note | null>;
+
+  /**
+   * Busca una nota específica por su identificador único.
+   *
+   * @param {string} id - El identificador único de la nota.
+   * @returns {Promise<Note | null>} Una promesa que resuelve con la nota encontrada o null si no existe.
+   */
+  abstract findById(id: string): Promise<Note | null>;
 }

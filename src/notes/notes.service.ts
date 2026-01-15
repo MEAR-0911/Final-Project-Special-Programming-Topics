@@ -61,4 +61,22 @@ export class NotesService {
     }
     return updatedNote;
   }
+
+  /**
+   * Busca una nota específica por su ID.
+   * * Si la nota no existe, lanza una excepción HTTP 404 (Not Found).
+   *
+   * @param {string} id - El identificador único de la nota.
+   * @returns {Promise<Note>} La nota encontrada.
+   * @throws {NotFoundException} Si el ID no corresponde a ninguna nota.
+   */
+  async findOne(id: string): Promise<Note> {
+    const note = await this.noteRepository.findById(id);
+    if (!note) {
+      throw new NotFoundException(
+        `La nota con el ID "${id}" no fue encontrada`,
+      );
+    }
+    return note;
+  }
 }

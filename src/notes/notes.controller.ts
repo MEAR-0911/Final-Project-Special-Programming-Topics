@@ -70,4 +70,17 @@ export class NotesController {
   update(@Param('id') id: string, @Body() updateNoteDto: UpdateNoteDto) {
     return this.notesService.update(id, updateNoteDto);
   }
+
+  /**
+   * Endpoint para buscar una nota específica por su ID.
+   * * Ruta: GET /notes/:id
+   * * REGLA DE NEGOCIO: La respuesta incluye todos los datos, incluido el contenido.
+   *
+   * @param {string} id - El identificador único de la nota.
+   * @returns {Promise<Note>} La nota completa encontrada.
+   */
+  @Get(':id')
+  findOne(@Param('id') id: string) {
+    return this.notesService.findOne(id);
+  }
 }
