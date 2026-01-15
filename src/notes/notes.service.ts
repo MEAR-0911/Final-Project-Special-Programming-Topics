@@ -35,12 +35,11 @@ export class NotesService {
    * Obtiene el listado de notas.
    * * Puede recibir filtros u opciones de ordenamiento.
    *
-   * @param query - Parámetros de consulta (filtros, orden, etc.) provenientes de la URL.
+   * @param params - Parámetros de consulta (filtros, orden, etc.) provenientes de la URL.
    * @returns {Promise<Note[]>} Lista de notas encontradas.
    */
-  async findAll(query?: any): Promise<Note[]> {
-    // Aquí podríamos añadir lógica extra para procesar los filtros si fuera necesario
-    return this.noteRepository.findAll(query);
+  async findAll(params?: any): Promise<Note[]> {
+    return this.noteRepository.findAll(params);
   }
 
   /**

@@ -20,7 +20,7 @@ export abstract class NoteRepository {
    * @param filters - Objeto con criterios de filtrado y ordenamiento (opcional).
    * @returns {Promise<Note[]>} Una promesa que resuelve con un arreglo de notas.
    */
-  abstract findAll(filters?: any): Promise<Note[]>;
+  abstract findAll(params?: any): Promise<Note[]>;
 
   /**
    * Actualiza los datos de una nota existente.

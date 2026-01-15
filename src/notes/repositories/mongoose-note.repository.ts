@@ -33,16 +33,45 @@ export class MongooseNoteRepository implements NoteRepository {
   }
 
   /**
-   * Obtiene todas las notas de la base de datos.
-   * * REGLA DE NEGOCIO CUMPLIDA: Excluye el campo 'content' de los resultados.
-   *
-   * @param filters - Criterios de filtrado u ordenamiento (opcional).
-   * @returns {Promise<Note[]>} Lista de notas sin el contenido.
+   * Obtiene todas las notas aplicando filtros y ordenamiento.
+   * REQUISITO: "Las notas pueden ser filtradas u ordenadas y se omite el contenido"
    */
-  async findAll(filters?: any): Promise<Note[]> {
-    // .select('-content') indica explícitamente que NO se devuelva el campo content
-    // .exec() ejecuta la consulta
-    return this.noteModel.find(filters).select('-content').exec();
+  async findAll(params?: any): Promise<Note[]> {
+    const filters: any = {};
+    const sortOptions: any = {};
+
+    // logica de filtrado
+    // Si el usuario envía "?title=algo", buscamos ese texto dentro del título.
+    if (params?.title) {
+      filters.title = { $regex: params.title, $options: 'i' };
+    }
+
+    // logica de ordenamiento
+    // Si el usuario envía "?sort=...", decidimos cómo ordenar.
+    if (params?.sort) {
+      // Ordenar alfabéticamente por título (A-Z)
+      if (params.sort === 'title') {
+        sortOptions.title = 1; 
+      }
+      // Ordenar por fecha de creación (Más antiguas primero, cronológico)
+      else if (params.sort === 'createdAt') {
+        sortOptions.createdAt = 1; 
+      }
+      // Ordenar por fecha de modificación (Más recientes primero)
+      else if (params.sort === 'updatedAt') {
+        sortOptions.updatedAt = -1; 
+      }
+    } else {
+      //default: Si no piden nada, mostramos las creadas más recientemente primero.
+      sortOptions.createdAt = -1; 
+    }
+
+    //ejecución de la consulta con filtros, orden y exclusión de 'content'
+    return this.noteModel
+      .find(filters)       // Aplica el filtro (si hay)
+      .sort(sortOptions)   // Aplica el orden
+      .select('-content')  // Excluye el campo 'content'
+      .exec();
   }
 
   /**

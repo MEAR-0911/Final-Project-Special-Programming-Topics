@@ -13,6 +13,7 @@ import {
 import { NotesService } from './notes.service';
 import { CreateNoteDto } from './dto/create-note.dto';
 import { UpdateNoteDto } from './dto/update-note.dto';
+import { ApiQuery } from '@nestjs/swagger';
 
 /**
  * Controlador de Notas.
@@ -52,8 +53,11 @@ export class NotesController {
    * @returns {Promise<Note[]>} Lista de notas (sin contenido).
    */
   @Get()
-  findAll(@Query() query: any) {
-    return this.notesService.findAll(query);
+  @ApiQuery({ name: 'title', required: false, description: 'Filtrar por título' })
+  @ApiQuery({ name: 'sort', required: false, description: 'Ordenar por: title, createdAt, updatedAt' })
+  findAll(@Query('title') title?: string,
+    @Query('sort') sort?: string,) {
+    return this.notesService.findAll({ title, sort });
   }
 
   /**
