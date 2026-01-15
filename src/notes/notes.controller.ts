@@ -13,6 +13,8 @@ import {
 import { NotesService } from './notes.service';
 import { CreateNoteDto } from './dto/create-note.dto';
 import { UpdateNoteDto } from './dto/update-note.dto';
+import { ApiBody } from '@nestjs/swagger';
+import { ApiQuery } from '@nestjs/swagger';
 
 /**
  * Controlador de Notas.
@@ -52,8 +54,18 @@ export class NotesController {
    * @returns {Promise<Note[]>} Lista de notas (sin contenido).
    */
   @Get()
-  findAll(@Query() query: any) {
-    return this.notesService.findAll(query);
+  @ApiQuery({
+    name: 'title',
+    required: false,
+    description: 'Filtrar por título',
+  })
+  @ApiQuery({
+    name: 'sort',
+    required: false,
+    description: 'Ordenar por: title, createdAt, updatedAt',
+  })
+  findAll(@Query('title') title?: string, @Query('sort') sort?: string) {
+    return this.notesService.findAll({ title, sort });
   }
 
   /**
@@ -71,6 +83,26 @@ export class NotesController {
     return this.notesService.update(id, updateNoteDto);
   }
 
+  @Delete()
+  @HttpCode(HttpStatus.OK)
+  @ApiBody({
+    schema: {
+      type: 'object',
+      properties: {
+        ids: {
+          type: 'array',
+          items: { type: 'string' },
+          description: 'Arreglo de IDs de notas. Enviar [] para borrar todo.',
+          example: ['64f1a2...', '64f1b5...'],
+        },
+      },
+      required: ['ids'],
+    },
+  })
+  remove(@Body('ids') ids: string[]) {
+    return this.notesService.remove(ids);
+  }
+
   /**
    * Endpoint para buscar una nota específica por su ID.
    * * Ruta: GET /notes/:id
@@ -79,6 +111,7 @@ export class NotesController {
    * @param {string} id - El identificador único de la nota.
    * @returns {Promise<Note>} La nota completa encontrada.
    */
+
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.notesService.findOne(id);

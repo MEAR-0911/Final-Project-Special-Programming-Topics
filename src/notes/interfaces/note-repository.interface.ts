@@ -20,7 +20,7 @@ export abstract class NoteRepository {
    * @param filters - Objeto con criterios de filtrado y ordenamiento (opcional).
    * @returns {Promise<Note[]>} Una promesa que resuelve con un arreglo de notas.
    */
-  abstract findAll(filters?: any): Promise<Note[]>;
+  abstract findAll(params?: any): Promise<Note[]>;
 
   /**
    * Actualiza los datos de una nota existente.
@@ -30,6 +30,12 @@ export abstract class NoteRepository {
    * @returns {Promise<Note | null>} Una promesa que resuelve con la nota actualizada o null si no se encontró.
    */
   abstract update(id: string, note: Partial<Note>): Promise<Note | null>;
+
+  /**
+   * Elimina notas basadas en una lista de IDs.
+   * @param ids Arreglo de IDs a eliminar.
+   */
+  abstract delete(ids: string[]): Promise<boolean>;
 
   /**
    * Busca una nota específica por su identificador único.

@@ -1,4 +1,9 @@
-import { Inject, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Inject,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { NoteRepository } from './interfaces/note-repository.interface';
 import { Note } from './schemas/note.schema';
 import { CreateNoteDto } from './dto/create-note.dto';
@@ -35,12 +40,11 @@ export class NotesService {
    * Obtiene el listado de notas.
    * * Puede recibir filtros u opciones de ordenamiento.
    *
-   * @param query - Parámetros de consulta (filtros, orden, etc.) provenientes de la URL.
+   * @param params - Parámetros de consulta (filtros, orden, etc.) provenientes de la URL.
    * @returns {Promise<Note[]>} Lista de notas encontradas.
    */
-  async findAll(query?: any): Promise<Note[]> {
-    // Aquí podríamos añadir lógica extra para procesar los filtros si fuera necesario
-    return this.noteRepository.findAll(query);
+  async findAll(params?: any): Promise<Note[]> {
+    return this.noteRepository.findAll(params);
   }
 
   /**
@@ -60,6 +64,27 @@ export class NotesService {
       );
     }
     return updatedNote;
+  }
+
+  /**
+   * Elimina una o varias notas.
+   * * El requisito especifica que se pueden recibir varios identificadores.
+   *
+   * @param {string[]} ids - Arreglo de IDs de las notas a eliminar.
+   */
+  async remove(ids: string[]): Promise<boolean> {
+    if (!ids || ids.length === 0) {
+      throw new BadRequestException(
+        'Debes proporcionar al menos un ID para eliminar.',
+      );
+    }
+    const success = await this.noteRepository.delete(ids);
+    if (!success) {
+      throw new NotFoundException(
+        `No se encontraron notas con los IDs proporcionados.`,
+      );
+    }
+    return success;
   }
 
   /**
