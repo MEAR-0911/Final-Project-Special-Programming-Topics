@@ -61,4 +61,15 @@ export class NotesService {
     }
     return updatedNote;
   }
+
+  /**
+   * Elimina una o varias notas.
+   * * El requisito especifica que se pueden recibir varios identificadores.
+   *
+   * @param {string[]} ids - Arreglo de identificadores a eliminar.
+   * @returns {Promise<boolean>} True si la operación fue exitosa.
+   */
+  async remove(ids: string[]): Promise<boolean> {
+    return this.noteRepository.delete(ids);
+  }
 }

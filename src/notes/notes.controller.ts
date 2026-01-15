@@ -70,4 +70,21 @@ export class NotesController {
   update(@Param('id') id: string, @Body() updateNoteDto: UpdateNoteDto) {
     return this.notesService.update(id, updateNoteDto);
   }
+
+  /**
+   * Endpoint para eliminar una o varias notas.
+   * * Ruta: DELETE /notes
+   * * Acepta un arreglo de identificadores en el cuerpo de la petición.
+   * * Ejemplo body: { "ids": ["id_1", "id_2"] }
+   * * REGLA DE NEGOCIO: Acepta uno o varios identificadores.
+   *
+   * @param {string[]} body.ids - Lista de IDs a eliminar.
+   * @returns {Promise<boolean>} True si la operación fue exitosa.
+   */
+  @Delete()
+  remove(@Body('ids') ids: string[]) {
+    // Nota: Usamos @Body en un DELETE para permitir borrar múltiples IDs a la vez
+    // de forma segura y estructurada, cumpliendo el requisito del PDF.
+    return this.notesService.remove(ids);
+  }
 }

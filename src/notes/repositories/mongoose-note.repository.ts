@@ -57,4 +57,18 @@ export class MongooseNoteRepository implements NoteRepository {
   async update(id: string, note: Partial<Note>): Promise<Note | null> {
     return this.noteModel.findByIdAndUpdate(id, note, { new: true }).exec();
   }
+
+  /**
+   * Elimina una o varias notas basándose en una lista de IDs.
+   * * Utiliza el operador $in de Mongo para borrar múltiples documentos en una sola operación.
+   *
+   * @param {string[]} ids - Arreglo de IDs a eliminar.
+   * @returns {Promise<boolean>} True si se borró al menos una nota.
+   */
+  async delete(ids: string[]): Promise<boolean> {
+    const result = await this.noteModel
+      .deleteMany({ _id: { $in: ids } })
+      .exec();
+    return result.deletedCount > 0;
+  }
 }

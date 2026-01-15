@@ -30,4 +30,11 @@ export abstract class NoteRepository {
    * @returns {Promise<Note | null>} Una promesa que resuelve con la nota actualizada o null si no se encontró.
    */
   abstract update(id: string, note: Partial<Note>): Promise<Note | null>;
+
+  /**
+   * Elimina de forma permanente las notas correspondientes a los IDs proporcionados.
+   * @param {string[]} ids - Arreglo de IDs a eliminar.
+   * @returns {Promise<boolean>} True si se borró al menos una nota.
+   */
+  abstract delete(ids: string[]): Promise<boolean>;
 }
