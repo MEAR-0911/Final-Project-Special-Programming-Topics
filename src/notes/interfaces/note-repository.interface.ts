@@ -29,5 +29,5 @@ export abstract class NoteRepository {
    * @param {Partial<Note>} note - Los campos que se desean modificar.
    * @returns {Promise<Note | null>} Una promesa que resuelve con la nota actualizada o null si no se encontró.
    */
-  update(id: string, note: Partial<Note>): Promise<Note | null>;
+  abstract update(id: string, note: Partial<Note>): Promise<Note | null>;
 }
