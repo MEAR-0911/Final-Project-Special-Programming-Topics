@@ -94,6 +94,6 @@ Desde allí podrás probar todos los endpoints (GET, POST, PATCH, DELETE) direct
 
 | Nombre | Rol / Responsabilidad | GitHub |
 | :--- | :--- | :--- |
-| **Manuel Antias** | Actualización Parcial y Detalle de Nota | [@leunam-123](https://github.com/leunam-123) |
+| **Manuel Antias** | Actualización Parcial y Detalle de Nota | [@MEAR-0911](https://github.com/MEAR-0911) |
 | **Luis Morales** | Eliminación Flexible | [@lammpillo](https://github.com/lammpillo) |
 | **Sofia Moreno** | Creación de Notas y Listado Optimizado | [@Sofi-Moreno](https://github.com/Sofi-Moreno) |
